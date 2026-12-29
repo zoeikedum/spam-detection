@@ -1,4 +1,3 @@
-
 import html
 import json
 
@@ -19,6 +18,7 @@ st.markdown(
     .banner {background: #2f6f4e; border-radius: 16px; text-align: center;
              padding: 32px 16px 72px;}
     .banner .title {color: #ffffff; font-size: 2rem; font-weight: 700;}
+    .icon {display: inline-block; filter: brightness(0) invert(1);}
     .banner .sub {color: #e1f0e5;}
     .st-key-card {background: #ffffff; border: 1px solid #dbe3d6; border-radius: 16px;
         padding: 20px; margin: -56px auto 0; width: 90% !important; position: relative;}
@@ -31,9 +31,16 @@ st.markdown(
     .pill {border-radius: 20px; padding: 3px 14px; font-weight: 600;}
     .track {background: #eeeeee; border-radius: 4px; height: 7px; margin: 12px 0;}
     .fill {height: 7px; border-radius: 4px;}
+    .head {text-align: center; font-size: 1.3rem; font-weight: 700; color: #2f6f4e; margin: 32px 0 14px;}
+    .grid {display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;}
+    .box {background: #ffffff; border: 1px solid #dbe3d6; border-radius: 14px; padding: 16px;
+          text-align: center; color: #1f2a23;}
+    .box .big {font-size: 1.8rem;}
+    .box small {color: #5f6b61;}
+    .foot {text-align: center; color: #5f6b61; font-size: .85rem; margin-top: 28px;}
     </style>
     <div class="banner">
-      <div class="title">🛡️ Spam Shield</div>
+      <div class="title"><span class="icon">🛡️</span> Spam Shield</div>
       <div class="sub">Is that message safe? Check before you click.</div>
     </div>
     """,
@@ -55,7 +62,7 @@ with st.container(key="card"):
         )
         if shot:
             st.image(shot, width=260)
-    scan = st.button("Scan message", type="primary")
+    scan = st.button("Scan message", type="primary", width="stretch")
 
 
 def show_result(result):
@@ -101,3 +108,31 @@ elif scan:
         show_result(json.loads(response.text))
     except Exception as error:
         st.error(f"Something went wrong: {error}")
+
+
+def boxes(heading, items):
+    cards = "".join(
+        f'<div class="box"><div class="big">{icon}</div><b>{title}</b><br><small>{text}</small></div>'
+        for icon, title, text in items
+    )
+    st.markdown(
+        f'<div class="head">{heading}</div><div class="grid">{cards}</div>',
+        unsafe_allow_html=True,
+    )
+
+
+boxes("How it works", [
+    ("📋", "1. Add it", "Paste the message or upload a screenshot."),
+    ("🔍", "2. Scan it", "AI reads it and looks for warning signs."),
+    ("✅", "3. Decide", "See the score, the reasons and what to do."),
+])
+boxes("Warning signs of spam", [
+    ("🎁", "Free prizes", "You won something you never entered."),
+    ("⏰", "Urgency", "Act now or lose your account."),
+    ("🔗", "Strange links", "Links that do not match the real company."),
+    ("🔑", "Private details", "Asks for your PIN, password or OTP."),
+])
+st.markdown(
+    "<div class='foot'>Spam Shield can make mistakes. When in doubt, do not click.</div>",
+    unsafe_allow_html=True,
+)
