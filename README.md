@@ -1,40 +1,35 @@
-<div align="center">
+# Spam Shield
 
-# 🛡️ Spam Shield 🛡️
+A web app that checks whether a message or screenshot is likely to be spam.
 
-### Is that message safe? Check before you click.
+**Live demo:** https://spam-detection-nppuwpaxsvbtft8ydf3efy.streamlit.app/
 
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://spam-detection-nppuwpaxsvbtft8ydf3efy.streamlit.app/)
+## Features
 
-**👉 [Scan a message now](https://spam-detection-nppuwpaxsvbtft8ydf3efy.streamlit.app/) 👈**
+- Accepts pasted text or a screenshot
+- Returns a spam score from 0 to 100
+- Explains the result and suggests what to do
 
-</div>
+## How it works
 
----
+The app sends your message to Google's Gemini model through its API and displays the response. Gemini is a pretrained model, so no training was done for this project.
 
-## 🚀 What it can do
+## Built with
 
-| | Feature |
-|---|---|
-| 💬 | Check a pasted message or email |
-| 🖼️ | Check a screenshot |
-| 📊 | Give a spam score |
-| 💡 | Explain why and tell you what to do |
+- Python
+- Streamlit
+- Google Gemini API
 
-## 🔍 How it works
+## Run locally
 
-1. 📋 Paste a message or upload a screenshot
-2. 🔎 Click **Scan message**
-3. ✅ Read the result
+1. Install the requirements: `pip install -r requirements.txt`
+2. Create `.streamlit/secrets.toml` containing `GEMINI_API_KEY = "your-key"`
+3. Start the app: `streamlit run spam.py`
 
-## 🧪 Try this
+## Limitations
 
-> Congratulations! You won ₦500,000. Click here to claim now!
+The score is the model's estimate and can be wrong. Do not paste sensitive personal information.
 
-## 🛠️ Built with
+## Author
 
-🐍 **Python** · 🎈 **Streamlit** · 🧠 **Google Gemini** (pretrained model, used through its API)
-
----
-
-⚠️ *Spam Shield can make mistakes. When in doubt, do not click.*
+Your Name
