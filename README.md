@@ -20,16 +20,10 @@ The app sends your message to Google's Gemini model through its API and displays
 - Streamlit
 - Google Gemini API
 
-## Run locally
-
-1. Install the requirements: `pip install -r requirements.txt`
-2. Create `.streamlit/secrets.toml` containing `GEMINI_API_KEY = "your-key"`
-3. Start the app: `streamlit run spam.py`
-
 ## Limitations
 
 The score is the model's estimate and can be wrong. Do not paste sensitive personal information.
 
 ## Author
 
-Your Name
+Ikedum Zoe C.
