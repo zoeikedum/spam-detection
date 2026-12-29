@@ -14,9 +14,10 @@ st.markdown(
     <style>
     .stApp {background: #f3f6f1;}
     [data-testid="stHeader"] {background: transparent;}
-    .block-container {max-width: 760px; padding-top: 3.5rem;}
-    .banner {background: #2f6f4e; border-radius: 16px; text-align: center;
-             padding: 32px 16px 72px;}
+    .block-container {max-width: 760px; padding-top: 0;}
+    [data-testid="stMain"] {overflow-x: hidden;}
+    .banner {background: #2f6f4e; text-align: center; padding: 72px 16px 80px;
+             width: 100vw; margin-left: calc(50% - 50vw);}
     .banner .title {color: #ffffff; font-size: 2rem; font-weight: 700;}
     .icon {display: inline-block; filter: brightness(0) invert(1);}
     .banner .sub {color: #e1f0e5;}
